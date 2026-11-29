@@ -21,7 +21,29 @@ This repository consists of programs that takes care of that and makes the moddi
 Before using any of the tools you must have the following dependencies:
 - Linux or Windows system (Unix-like operating systems may work, mobile devices are unsupported).
 - Python: installed through the official website <https://www.python.org/downloads/> or using your distro's package manager.
-- PySide6: installed using pip `pip install pyside6`, or using your distro's package manager.
+- Python Libraries: installed using pip `pip install pyside6 pillow`, or using your distro's package manager.
+# JET QT
+Graphical version of the JET tool (read below) and the main tool you will be using.
+# JET Tool (All-in-One)
+Combines all other JET scripts into one convent and easy to use tool. in addition to extracting an archive, it will automatically decrypt all encrypted files, add missing file extensions, lint JSONs, and convert images.
+When packing archives the tool will do the reverse of everything it did in the extract to ensure the game recieves the format it expects.
+
+Usage:
+
+Extract JET here
+`python jet.py file.jet`
+
+Extract JET into folder
+`python jet.py file.jet folder_name`
+
+Pack JET from folder
+`python jet.py folder_name`
+
+Pack JET from folder and rename
+`python jet.py folder_name my_jet.jet`
+
+# MLQT
+Graphical mod loader tool for convenience, instructions are included in the program. You can replicate everything it does by copy pasting modified JETs manually into the aforementioned game data and OTA folders if you prefer.
 # Extract JET Tool
 Extracts files from a JET archive.
 
@@ -57,35 +79,3 @@ Decrypt an entire folder
 Encrypt file without modifying the original
 `python bin_tool.py -e file1 -o file2`
 
-# JET Tool (All-in-One)
-Combines all other JET scripts into one convent and easy to use tool. in addition to extracting an archive, it will automatically decrypt all encrypted files, add file extensions where appropriate, and lint JSON files.
-As for packing archives it will also do extra work there such as automatically encrypting files that should be encrypted, as well as removing unnecessary file extensions.
-
-Usage:
-
-Extract JET here
-`python jet.py file.jet`
-
-Extract JET into folder
-`python jet.py file.jet folder_name`
-
-Pack JET from folder
-`python jet.py folder_name`
-
-Pack JET from folder and rename
-`python jet.py folder_name my_jet.jet`
-
-# MLQT
-Graphical mod loader tool for convenience, instructions are included in the program. You can replicate everything it does by copy pasting modified JETs manually into the aforementioned game data and OTA folders if you prefer.
-# File Formats
-**JPNG (unencrypted):** Despite having the .png file extension, all textures the game uses are actually JPNG files which is a custom image format. You can use the Monkey Wrench tool to convert images from/to JPNG (custom tool WIP).
-
-**NKMesh (unencrypted):** Proprietary 3D model format that is currently WIP.
-
-**JSON (encrypted):** Scene files and other data files are JSON without the file extension, use a text/code editor.
-
-**CSV (encrypted):** Asset tables, bloon sends, and other data are CSV without the file extension, use a text/code editor.
-
-**Text (encrypted):** Plain text, no need for special tools.
-
-**Sound (unencrypted):** Uses common formats, no need for special tools.
