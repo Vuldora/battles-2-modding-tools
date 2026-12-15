@@ -11,6 +11,7 @@ from jpng2png import jpng_to_png, is_jpng
 from png2jpng import png_to_jpng
 
 JSON_EXT = [
+    ".accolades",
     ".agent_blueprint",
     ".animation",
     ".animcontroller",
