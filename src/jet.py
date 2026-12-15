@@ -10,14 +10,16 @@ from bin_tool import process_path, process_file
 from jpng2png import jpng_to_png, is_jpng
 from png2jpng import png_to_jpng
 
-JSON_EXT = {
+JSON_EXT = [
     ".agent_blueprint",
     ".animation",
     ".animcontroller",
-    ".animseq"
+    ".animseq",
+    ".arena_colours",
     ".b_school_opps",
     ".b_school_scenario_eco_target",
     ".b_school_scenario",
+    ".battle_chests",
     ".chests",
     ".colours",
     ".gamerules",
@@ -25,7 +27,7 @@ JSON_EXT = {
     ".hero_blueprint",
     ".hint_table",
     ".item_bundle",
-    ".items"
+    ".items",
     ".medals",
     ".mesh_settings",
     ".scene",
@@ -36,15 +38,15 @@ JSON_EXT = {
     ".track_metadata",
     ".trophyrules",
     ".ui_controller",
-    ".ui_theme",
-}
+    ".ui_theme"
+]
 
-CSV_EXT = {
+CSV_EXT = [
     ".roundset",
     ".bloonset",
     ".bloonset_loadouts",
     ".bloons"
-}
+]
 
 JPNG_STRUCT = "<IIHBBI"
 
@@ -84,7 +86,7 @@ def normalize(directory):
 
 # Opposite of the function above, reverses all QoL so that the game can read the JET content
 def assemble(directory):
-    extensions = CSV_EXT | JSON_EXT
+    extensions = CSV_EXT + JSON_EXT
 
     for f in directory.rglob("*"):
         if not f.is_file(): continue
@@ -108,7 +110,7 @@ def encrypt_neccessary(directory):
     files = [
         file
         for file in directory.rglob("*")
-        if file.is_file() and file.suffix in (CSV_EXT | JSON_EXT | { ".csv", ".txt" })
+        if file.is_file() and file.suffix in (CSV_EXT + JSON_EXT + [ ".csv", ".txt" ])
     ]
 
     for file in files:

@@ -284,6 +284,7 @@ if __name__ == "__main__":
     app = QtWidgets.QApplication([])
 
     app.setWindowIcon(QtGui.QIcon("media/crate.png"))
+    app.setApplicationName("MLQT")
 
     widget = MainWindow()
     widget.show()
