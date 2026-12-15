@@ -114,6 +114,9 @@ def encrypt_neccessary(directory):
     ]
 
     for file in files:
+        if file.suffix == ".csv" and file.stat().st_size == 0:
+            continue
+
         process_file(file, file, "encrypt", False)
         print(f"{file} is being encrypted")
 
