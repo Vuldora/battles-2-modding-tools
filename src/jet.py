@@ -1,5 +1,6 @@
 import sys
 import json
+import hashlib
 import tempfile
 import shutil
 from PIL import Image
@@ -130,7 +131,7 @@ def full_extract(source, destination):
 def full_pack(source_path, destination_path):
     with tempfile.TemporaryDirectory() as temp_dir:
         working_dir = Path(temp_dir) / source_path.name
-        shutil.copytree(source_path, working_dir)
+        shutil.copytree(source_path, working_dir, ignore=shutil.ignore_patterns(".DS_Store"))
 
         assemble(working_dir)
         encrypt_neccessary(working_dir)
