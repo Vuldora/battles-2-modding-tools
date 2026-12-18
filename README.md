@@ -2,6 +2,7 @@
 Battles 2 stores the assets it uses in archive files called JET files, these files behave similarly to password protected ZIP files.
 JETs are stored in two locations:
 1. Game Data: `STEAM_HOME/steamapps/common/Bloons TD Battles 2/game_data/game_project/asset_bundles`
+(on macOS: `STEAM_HOME/steamapps/common/Bloons TD Battles 2/btdb2_game.app/Contents/Resources/game_data/game_project/asset_bundles`, where `STEAM_HOME` is `~/Library/Application Support/Steam`)
 2. Over-The-Air Downloads: `STEAM_HOME/userdata/USER_ID/1276390/local/Data/Downloads/com.ninjakiwi.link/a7365dca90635a8ec87bd70d8c3668fc`
 
 There are minor differences between the JETs in each folder:
@@ -19,7 +20,7 @@ When modding files manually you will quickly run into a bunch of issues such as 
 This repository consists of programs that takes care of that and makes the modding process much simpler.
 # Prerequisites
 Before using any of the tools you must have the following dependencies:
-- Linux or Windows system (Unix-like operating systems may work, mobile devices are unsupported).
+- Linux, Windows or macOS system (other Unix-like operating systems may work, mobile devices are unsupported).
 - Python: installed through the official website <https://www.python.org/downloads/> or using your distro's package manager.
 - Python Libraries: installed using pip `pip install pyside6 pillow`, or using your distro's package manager.
 # JET QT

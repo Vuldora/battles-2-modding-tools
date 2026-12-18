@@ -10,21 +10,32 @@ from PySide6 import QtCore, QtWidgets, QtGui
 
 current_os = platform.system()
 
+# Where Steam keeps its files on each supported system
+if current_os == "Windows":
+    STEAM_ROOT = Path("C:/Program Files (x86)/Steam")
+elif current_os == "Darwin":  # macOS
+    STEAM_ROOT = Path.home() / "Library" / "Application Support" / "Steam"
+else:  # Linux
+    STEAM_ROOT = Path.home() / ".local" / "share" / "Steam"
+
+GAME_DIR = STEAM_ROOT / "steamapps" / "common" / "Bloons TD Battles 2"
+if current_os == "Darwin":
+    # On macOS the game files live inside the app bundle
+    GAME_DIR = GAME_DIR / "btdb2_game.app" / "Contents" / "Resources"
+
 class MainWindow(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Battles 2 Mod Loader (B2-MLQT)")
 
         # Default paths
-        if current_os == "Windows":
-            self.game_data_path = "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Bloons TD Battles 2\\game_data\\game_project\\asset_bundles"
-        elif current_os == "Linux":
-            self.game_data_path = f"{Path.home()}/.local/share/Steam/steamapps/common/Bloons TD Battles 2/game_data/game_project/asset_bundles"
+        if current_os in ("Windows", "Linux", "Darwin"):
+            self.game_data_path = str(GAME_DIR / "game_data" / "game_project" / "asset_bundles")
         else:
             self.game_data_path = ""
             QtWidgets.QMessageBox.warning(
                 self, "Incompatible Operating System",
-                f"Detected operating system: {current_os}\nThis mod loader only supports Linux and Windows\nYou are at risk of deleting curicial system files if unexpected behavior occurs, use at your on risk")
+                f"Detected operating system: {current_os}\nThis mod loader only supports Linux, Windows and macOS\nYou are at risk of deleting curicial system files if unexpected behavior occurs, use at your on risk")
         self.downloads_data_path = ""
         self.downloads_folder = ""
 
@@ -46,10 +57,9 @@ class MainWindow(QtWidgets.QWidget):
         self.account_buttons = QtWidgets.QButtonGroup()
 
         # Create a radio button for every Steam user
-        userdata_root = Path(f"{Path.home()}/.local/share/Steam/userdata")
-        if current_os == "Windows":
-            userdata_root = Path("C:/Program Files (x86)/Steam/userdata")
-        for item in userdata_root.iterdir():
+        userdata_root = STEAM_ROOT / "userdata"
+        user_folders = userdata_root.iterdir() if userdata_root.is_dir() else []
+        for item in user_folders:
             if item.is_file(): continue
             radio_button = QtWidgets.QRadioButton(text=item.name)
             radio_button.setProperty("user_id", item.name)
@@ -207,12 +217,8 @@ class MainWindow(QtWidgets.QWidget):
             self.load_mods_button.setDisabled(False)
         self.clear_downloads_button.setDisabled(False)
         user_id = self.account_buttons.checkedButton().property("user_id")
-        if current_os == "Linux":
-            self.downloads_data_path = f"{Path.home()}/.local/share/Steam/userdata/{user_id}/1276390/local/Data/Downloads/com.ninjakiwi.link/a7365dca90635a8ec87bd70d8c3668fc"
-            self.downloads_folder = f"{Path.home()}/.local/share/Steam/userdata/{user_id}/1276390/local/Data/Downloads"
-        if current_os == "Windows":
-            self.downloads_data_path = f"C:\\Program Files (x86)\\Steam\\userdata\\{user_id}\\1276390\\local\\Data\\Downloads\\com.ninjakiwi.link\\a7365dca90635a8ec87bd70d8c3668fc"
-            self.downloads_folder = f"C:\\Program Files (x86)\\Steam\\userdata\\{user_id}\\1276390\\local\\Data\\Downloads"
+        self.downloads_folder = str(STEAM_ROOT / "userdata" / user_id / "1276390" / "local" / "Data" / "Downloads")
+        self.downloads_data_path = str(Path(self.downloads_folder) / "com.ninjakiwi.link" / "a7365dca90635a8ec87bd70d8c3668fc")
 
     def add_to_list(self, list_widget, title):
         files, _ = QtWidgets.QFileDialog.getOpenFileNames(
