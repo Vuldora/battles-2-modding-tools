@@ -1,6 +1,5 @@
 import sys
 import json
-import hashlib
 import tempfile
 import shutil
 from PIL import Image
