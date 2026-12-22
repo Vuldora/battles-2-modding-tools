@@ -171,7 +171,7 @@ def process_path(
             compress,
         )
 
-        print(f"[V] {mode}: {input_path} -> {destination}")
+        #print(f"[V] {mode}: {input_path} -> {destination}")
         return
 
     # Directory mode.
@@ -192,7 +192,7 @@ def process_path(
                 compress,
             )
 
-            print(f"[V] {mode}: {source_file}")
+            #print(f"[V] {mode}: {source_file}")
 
         except ValueError as exc:
             # In decrypt mode, directories may contain non-BIN files.

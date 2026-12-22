@@ -54,13 +54,26 @@ JPNG_STRUCT = "<IIHBBI"
 # Converts and cleans up the JET contents so they become more human-readable
 def normalize(directory):
     for f in directory.rglob("*"):
-        if not f.is_file(): continue
+        if not f.is_file():
+            continue
 
-        if f.suffix in CSV_EXT: # For CSV files only add the extension and nothing else
+        # For CSV files only add the extension and nothing else
+        if f.suffix in CSV_EXT:
             f.rename(f.with_name(f.name + ".csv"))
 
-        elif f.suffix in JSON_EXT: # For JSON files also lint them on top of the rename
+        # For JSON files also lint them on top of the rename
+        elif f.suffix in JSON_EXT:
             f = f.rename(f.with_name(f.name + ".json"))
+
+            raw = f.read_bytes()
+
+            try:
+                raw.decode("utf-8")
+
+            # There are like 3 random files in the whole game that are not utf8 for some reason
+            except UnicodeDecodeError:
+                text = raw.decode("iso-8859-1")
+                f.write_text(text, encoding="utf-8")
 
             try:
                 with f.open("r", encoding="utf-8") as file:
@@ -73,7 +86,8 @@ def normalize(directory):
             except (json.JSONDecodeError, OSError) as e:
                   print(f"Failed to lint {f}: {e}")
 
-        elif f.suffix == ".png": # Check if a jpng is larping as a png, if it is convert it to png
+        # Check if a jpng is larping as a png, if it is convert it to png
+        elif f.suffix == ".png":
             with Image.open(f) as img:
                 if img.format != "JPEG": continue
 
@@ -119,7 +133,7 @@ def encrypt_neccessary(directory):
             continue
 
         process_file(file, file, "encrypt", False)
-        print(f"{file} is being encrypted")
+       #print(f"{file} is being encrypted")
 
 def full_extract(source, destination):
     destination_path = Path(destination)
